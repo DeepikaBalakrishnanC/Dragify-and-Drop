@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Dragify Board</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="title">
+        <p class="eyebrow">Interactive • Drag & Drop</p>
+        <h1>Dragify Board</h1>
+        <p class="subtitle">A stylish task flow with smart filters, priorities, and live stats.</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span id="totalCount">0</span>
+          <small>Total</small>
+        </div>
+        <div class="stat">
+          <span id="doneCount">0</span>
+          <small>Done</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <label class="search">
+        <span>Search</span>
+        <input id="searchInput" type="search" placeholder="Filter tasks by name" />
+      </label>
+      <div class="actions">
+        <button id="clearDone" type="button">Clear Done</button>
+        <button id="resetBoard" type="button" class="ghost">Reset Demo</button>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="column" data-col="todo">
+        <div class="col-head">
+          <h2>To Do</h2>
+          <span class="count" data-count>0</span>
+        </div>
+        <div class="add-bar">
+          <input type="text" placeholder="Add a task…" />
+          <select class="priority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">High</option>
+          </select>
+          <button type="button">Add</button>
+        </div>
+        <div class="items">
+          <div class="item" draggable="true" data-priority="normal">
+            <div class="item-content">
+              <span class="item-text">Design the new hero</span>
+              <span class="tag tag-normal">Normal</span>
+            </div>
+            <button class="delete-btn" title="Delete">×</button>
+          </div>
+          <div class="item" draggable="true" data-priority="high">
+            <div class="item-content">
+              <span class="item-text">Finalize onboarding flow</span>
+              <span class="tag tag-high">High</span>
+            </div>
+            <button class="delete-btn" title="Delete">×</button>
+          </div>
+          <div class="item" draggable="true" data-priority="low">
+            <div class="item-content">
+              <span class="item-text">Review microcopy</span>
+              <span class="tag tag-low">Low</span>
+            </div>
+            <button class="delete-btn" title="Delete">×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="column" data-col="progress">
+        <div class="col-head">
+          <h2>In Progress</h2>
+          <span class="count" data-count>0</span>
+        </div>
+        <div class="add-bar">
+          <input type="text" placeholder="Add a task…" />
+          <select class="priority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">High</option>
+          </select>
+          <button type="button">Add</button>
+        </div>
+        <div class="items">
+          <div class="item" draggable="true" data-priority="high">
+            <div class="item-content">
+              <span class="item-text">Build draggable cards</span>
+              <span class="tag tag-high">High</span>
+            </div>
+            <button class="delete-btn" title="Delete">×</button>
+          </div>
+          <div class="item" draggable="true" data-priority="normal">
+            <div class="item-content">
+              <span class="item-text">Add persistence layer</span>
+              <span class="tag tag-normal">Normal</span>
+            </div>
+            <button class="delete-btn" title="Delete">×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="column" data-col="done">
+        <div class="col-head">
+          <h2>Done</h2>
+          <span class="count" data-count>0</span>
+        </div>
+        <div class="add-bar">
+          <input type="text" placeholder="Add a task…" />
+          <select class="priority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">High</option>
+          </select>
+          <button type="button">Add</button>
+        </div>
+        <div class="items">
+          <div class="item" draggable="true" data-priority="normal">
+            <div class="item-content">
+              <span class="item-text">Ship initial concept</span>
+              <span class="tag tag-normal">Normal</span>
+            </div>
+            <button class="delete-btn" title="Delete">×</button>
+          </div>
+          <div class="item" draggable="true" data-priority="low">
+            <div class="item-content">
+              <span class="item-text">QA the drop zones</span>
+              <span class="tag tag-low">Low</span>
+            </div>
+            <button class="delete-btn" title="Delete">×</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
